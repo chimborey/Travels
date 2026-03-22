@@ -5,7 +5,7 @@ import 'aos/dist/aos.css'
 import Home from './Page/Home'
 import Header from './Page/Header'
 import Footer from './Page/Footer'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import PackagesList from './Components/PackagesList'
 import About from './Page/About'
 import { ToastContainer } from 'react-toastify'
@@ -15,10 +15,11 @@ import PackagesDetail from './Page/PackagesDetail'
 import Cart from './Page/Cart'
 import Like from './Page/Like'
 import ScrollToUp from './Page/ScrollToUp'
+import LoadingScreen from './Context/LoadingScreen'
 
 export default function App() {
   // AOS
-  useEffect(() =>{
+  useEffect(() => {
     AOS.init({
       duration: 1000,
       offset: 100,
@@ -26,11 +27,18 @@ export default function App() {
     })
   }, [])
   // LoadingScreen
+  const [loadingScreen, setLoadingScreen] = useState(false)
+  const hanldeLoadingScreen = () => {
+    setLoadingScreen(true)
+  }
+  if(!loadingScreen){
+    return <LoadingScreen onFinish={hanldeLoadingScreen}/>
+  }
   return (
     <BrowserRouter>
-    <ToastContainer />
-    <ScrollToUp />
-    <Header />
+      <ToastContainer />
+      <ScrollToUp />
+      <Header />
       <Routes>
         <Route path='/' element={<Home />}></Route>
         <Route path='/about' element={<About />}></Route>
